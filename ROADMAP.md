@@ -24,7 +24,7 @@ Each phase ends with something that runs and is tested. Tick a box only when it 
 
 ## Phase 4: Demo and write-up (done except the Spaces deploy)
 - [x] Gradio app: draw or pick a digit, show both models' predictions side by side
-- [ ] Deploy the demo on Render (Hugging Face Gradio Spaces need a paid plan)
+- [x] Deploy the demo on Render (Hugging Face Gradio Spaces need a paid plan)
 - [x] README: method, results table from real runs, what worked and what didn't, limits
 - [x] One-page write-up
 

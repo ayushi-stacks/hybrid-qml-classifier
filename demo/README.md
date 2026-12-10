@@ -11,6 +11,6 @@ Both models are trained at startup (about a second or two, one seed, 60 epochs).
 
 In the draw tab, click the brush tool first, then draw big and centred. The drawing is cropped, padded to a square and shrunk to 8x8, which loses detail, and both models only know the two trained digits, so any drawing is forced into one of them.
 
-Not deployed. Hugging Face now requires a paid plan for Gradio Spaces, so the plan is Render free (see `render.yaml`, `requirements-render.txt`): New > Blueprint > pick this repo. The free plan has 512 MB RAM, which may be tight for torch; if the build or start runs out of memory, use a Static Space with screenshots instead.
+Live: https://hybrid-qml-demo.onrender.com (Render free plan, sleeps when idle). Hugging Face Gradio Spaces need a paid plan, so Render is used (`render.yaml`, `requirements-render.txt`).
 
 Screenshots: `demo-pick.png`, `demo-draw.png`.

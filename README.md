@@ -2,7 +2,7 @@
 
 A small hybrid quantum-classical network compared against classical networks of (nearly) the same size, on a two-class (3 vs 6) 8x8 digit task, simulated with PennyLane.
 
-**Headline result:** on this task the classical baseline matched or beat the hybrid model in every setting tried. See [results/RESULTS.md](results/RESULTS.md) for the table, plots and caveats. A Gradio demo (pick or draw a digit, both models side by side) is in `demo/`; it is not deployed yet. Method and findings in one page: [results/WRITEUP.md](results/WRITEUP.md).
+**Headline result:** on this task the classical baseline matched or beat the hybrid model in every setting tried. See [results/RESULTS.md](results/RESULTS.md) for the table, plots and caveats. A Gradio demo (pick or draw a digit, both models side by side) is in `demo/`; it is live at https://hybrid-qml-demo.onrender.com (Render free plan, so the first load after idle can take up to a minute). Method and findings in one page: [results/WRITEUP.md](results/WRITEUP.md).
 
 ## Run
 
