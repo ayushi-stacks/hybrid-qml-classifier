@@ -15,6 +15,7 @@ class Split:
     x_test: np.ndarray
     y_test: np.ndarray
     classes: tuple[int, int]
+    scaler: StandardScaler | None = None
 
 
 def load_binary_digits(classes=(3, 6), test_size=0.25, seed=0) -> Split:
@@ -33,4 +34,5 @@ def load_binary_digits(classes=(3, 6), test_size=0.25, seed=0) -> Split:
         scaler.transform(x_te).astype(np.float32),
         y_te,
         tuple(classes),
+        scaler,
     )

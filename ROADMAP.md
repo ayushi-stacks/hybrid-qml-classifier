@@ -22,11 +22,11 @@ Each phase ends with something that runs and is tested. Tick a box only when it 
 - [x] Plots into `results/` (accuracy vs depth, accuracy vs qubits, time cost)
 - [ ] Optional: one run with a noise model
 
-## Phase 4: Demo and write-up
-- [ ] Gradio app: draw or pick a digit, show both models' predictions side by side
+## Phase 4: Demo and write-up (done except the Spaces deploy)
+- [x] Gradio app: draw or pick a digit, show both models' predictions side by side
 - [ ] Deploy on Hugging Face Spaces
-- [ ] README: method, results table from real runs, what worked and what didn't, limits
-- [ ] One-page write-up
+- [x] README: method, results table from real runs, what worked and what didn't, limits
+- [x] One-page write-up
 
 ## Honest limits to state
 Small simulated dataset, 8x8 images, binary task, simulator not hardware. The quantum model may not beat the classical one; report that plainly.
