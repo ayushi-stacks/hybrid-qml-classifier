@@ -23,10 +23,8 @@ def count_params(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
-def train_baseline(split: Split, bottleneck=4, epochs=60, lr=0.05, seed=0) -> dict:
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-    model = ClassicalNet(split.x_train.shape[1], bottleneck)
+def train_model(model: nn.Module, split: Split, epochs=60, lr=0.05, seed=0) -> dict:
+    """Shared by the classical and hybrid models so both get the same optimiser, epochs and data."""
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     loss_fn = nn.CrossEntropyLoss()
     x_tr, y_tr = torch.from_numpy(split.x_train), torch.from_numpy(split.y_train)
@@ -48,3 +46,15 @@ def train_baseline(split: Split, bottleneck=4, epochs=60, lr=0.05, seed=0) -> di
         "loss_history": history,
         "seed": seed,
     }
+
+
+def train_baseline(split: Split, bottleneck=4, epochs=60, lr=0.05, seed=0) -> dict:
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    model = ClassicalNet(split.x_train.shape[1], bottleneck)
+    return train_model(model, split, epochs, lr, seed)
+
+
+def matched_bottleneck(target_params: int, in_features=64) -> int:
+    """Classical bottleneck whose parameter count is closest to `target_params`."""
+    return min(range(1, 65), key=lambda b: abs(count_params(ClassicalNet(in_features, b)) - target_params))

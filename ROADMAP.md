@@ -9,12 +9,12 @@ Each phase ends with something that runs and is tested. Tick a box only when it 
 - [x] 6 pytest tests (split, no leakage, reproducibility, param formula, baseline learns)
 - [ ] Record the baseline test accuracy over 3 seeds in `results/`
 
-## Phase 2: Hybrid quantum model
-- [ ] Add PennyLane (`default.qubit`) and the `qml.qnn.TorchLayer`
-- [ ] Model: classical compress 64 -> n_qubits, angle encoding, `StronglyEntanglingLayers`, classical head
-- [ ] Train it with the same optimiser, epochs and seeds as the baseline
-- [ ] Tests: output shape, parameter count, gradients flow to the quantum weights, same seed same result
-- [ ] Parameter-matched baseline: adjust the classical bottleneck so trainable parameters are equal (or report both counts)
+## Phase 2: Hybrid quantum model (done, no results recorded yet)
+- [x] Add PennyLane (`default.qubit`) and the `qml.qnn.TorchLayer`
+- [x] Model: classical compress 64 -> n_qubits, angle encoding, `StronglyEntanglingLayers`, classical head
+- [x] Train it with the same optimiser, epochs and seeds as the baseline
+- [x] Tests: output shape, parameter count, gradients flow to the quantum weights, same seed same result
+- [x] Parameter-matched baseline: adjust the classical bottleneck so trainable parameters are equal (or report both counts)
 
 ## Phase 3: Experiments
 - [ ] Sweep qubits (2, 4, 6), depth (1, 2, 3 layers) and encoding (angle vs amplitude)

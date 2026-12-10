@@ -3,7 +3,7 @@ name = "hybrid-qml-classifier"
 version = "0.1.0"
 description = "Hybrid quantum-classical digit classifier benchmarked against a parameter-matched classical baseline"
 requires-python = ">=3.10"
-dependencies = ["numpy", "scikit-learn", "torch", "pytest"]
+dependencies = ["numpy", "scikit-learn", "torch", "pennylane", "pytest"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
