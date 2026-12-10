@@ -90,4 +90,5 @@ with gr.Blocks(title="Hybrid quantum-classical digit classifier") as app:
         go.click(draw, pad, [h2, c2, v2])
 
 if __name__ == "__main__":
-    app.launch()
+    import os
+    app.launch(server_name=os.environ.get("HOST", "127.0.0.1"), server_port=int(os.environ.get("PORT", 7860)))

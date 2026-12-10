@@ -1,0 +1,14 @@
+# Render Blueprint: New > Blueprint > pick this repo. Free plan (512 MB RAM, sleeps when idle).
+services:
+  - type: web
+    name: hybrid-qml-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r demo/requirements-render.txt
+    startCommand: python demo/app.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: HOST
+        value: 0.0.0.0
