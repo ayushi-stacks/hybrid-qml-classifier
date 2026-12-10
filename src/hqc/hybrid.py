@@ -10,36 +10,46 @@ from .data import Split
 
 
 class HybridNet(nn.Module):
-    """64 -> n_qubits (tanh, scaled to angles) -> angle encoding -> StronglyEntanglingLayers -> <Z> per qubit -> 2 logits."""
+    """64 -> compress -> encoding -> StronglyEntanglingLayers -> <Z> per qubit -> 2 logits.
 
-    def __init__(self, in_features=64, n_qubits=4, n_layers=2):
+    angle: compress to n_qubits values (tanh, scaled to angles), one rotation per qubit.
+    amplitude: compress to 2**n_qubits values, normalised into the state's amplitudes.
+    """
+
+    def __init__(self, in_features=64, n_qubits=4, n_layers=2, encoding="angle"):
         super().__init__()
-        self.n_qubits, self.n_layers = n_qubits, n_layers
+        if encoding not in ("angle", "amplitude"):
+            raise ValueError("encoding must be 'angle' or 'amplitude'")
+        self.n_qubits, self.n_layers, self.encoding = n_qubits, n_layers, encoding
         dev = qml.device("default.qubit", wires=n_qubits)
 
         @qml.qnode(dev, interface="torch", diff_method="backprop")
         def circuit(inputs, weights):
-            qml.AngleEmbedding(inputs, wires=range(n_qubits), rotation="Y")
+            if encoding == "angle":
+                qml.AngleEmbedding(inputs, wires=range(n_qubits), rotation="Y")
+            else:
+                qml.AmplitudeEmbedding(inputs, wires=range(n_qubits), normalize=True)
             qml.StronglyEntanglingLayers(weights, wires=range(n_qubits))
             return [qml.expval(qml.PauliZ(w)) for w in range(n_qubits)]
 
         shapes = {"weights": qml.StronglyEntanglingLayers.shape(n_layers=n_layers, n_wires=n_qubits)}
-        self.compress = nn.Linear(in_features, n_qubits)
+        self.compress = nn.Linear(in_features, n_qubits if encoding == "angle" else 2**n_qubits)
         self.quantum = qml.qnn.TorchLayer(circuit, shapes)
         self.head = nn.Linear(n_qubits, 2)
 
     def forward(self, x):
-        angles = torch.tanh(self.compress(x)) * np.pi
-        return self.head(self.quantum(angles).float())
+        z = self.compress(x)
+        z = torch.tanh(z) * np.pi if self.encoding == "angle" else z + 1e-6
+        return self.head(self.quantum(z).float())
 
     def quantum_param_count(self) -> int:
         return self.quantum.weights.numel()
 
 
-def train_hybrid(split: Split, n_qubits=4, n_layers=2, epochs=60, lr=0.05, seed=0) -> dict:
+def train_hybrid(split: Split, n_qubits=4, n_layers=2, epochs=60, lr=0.05, seed=0, encoding="angle") -> dict:
     torch.manual_seed(seed)
     np.random.seed(seed)
-    model = HybridNet(split.x_train.shape[1], n_qubits, n_layers)
+    model = HybridNet(split.x_train.shape[1], n_qubits, n_layers, encoding)
     out = train_model(model, split, epochs, lr, seed)
-    out.update(n_qubits=n_qubits, n_layers=n_layers, matched_classical_bottleneck=matched_bottleneck(out["params"]))
+    out.update(n_qubits=n_qubits, n_layers=n_layers, encoding=encoding, matched_classical_bottleneck=matched_bottleneck(out["params"]))
     return out

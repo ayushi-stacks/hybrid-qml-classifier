@@ -40,3 +40,18 @@ def test_matched_bottleneck_is_closest():
     b = matched_bottleneck(target)
     gap = abs(count_params(ClassicalNet(64, b)) - target)
     assert all(abs(count_params(ClassicalNet(64, k)) - target) >= gap for k in range(1, 65))
+
+
+def test_amplitude_encoding_shape_params_and_grads():
+    m = HybridNet(64, 3, 1, encoding="amplitude")
+    out = m(torch.randn(4, 64))
+    assert out.shape == (4, 2)
+    assert count_params(m) == (64 * 8 + 8) + 1 * 3 * 3 + (3 * 2 + 2)
+    out.sum().backward()
+    assert torch.count_nonzero(m.quantum.weights.grad) > 0
+
+
+def test_bad_encoding_rejected():
+    import pytest
+    with pytest.raises(ValueError):
+        HybridNet(64, 2, 1, encoding="nope")

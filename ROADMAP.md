@@ -7,7 +7,7 @@ Each phase ends with something that runs and is tested. Tick a box only when it 
 - [x] Classical net: 64 -> 4 -> 2 in PyTorch, seeded and reproducible
 - [x] Parameter counting helper
 - [x] 6 pytest tests (split, no leakage, reproducibility, param formula, baseline learns)
-- [ ] Record the baseline test accuracy over 3 seeds in `results/`
+- [x] Record the baseline test accuracy over 3 seeds in `results/`
 
 ## Phase 2: Hybrid quantum model (done, no results recorded yet)
 - [x] Add PennyLane (`default.qubit`) and the `qml.qnn.TorchLayer`
@@ -16,10 +16,10 @@ Each phase ends with something that runs and is tested. Tick a box only when it 
 - [x] Tests: output shape, parameter count, gradients flow to the quantum weights, same seed same result
 - [x] Parameter-matched baseline: adjust the classical bottleneck so trainable parameters are equal (or report both counts)
 
-## Phase 3: Experiments
-- [ ] Sweep qubits (2, 4, 6), depth (1, 2, 3 layers) and encoding (angle vs amplitude)
-- [ ] 3 seeds per setting; log accuracy, training time, parameters
-- [ ] Plots into `results/` (accuracy vs depth, accuracy vs qubits, time cost)
+## Phase 3: Experiments (done; classical matched or beat hybrid)
+- [x] Sweep qubits (2, 4, 6), depth (1, 2, 3 layers) and encoding (angle vs amplitude)
+- [x] 3 seeds per setting; log accuracy, training time, parameters
+- [x] Plots into `results/` (accuracy vs depth, accuracy vs qubits, time cost)
 - [ ] Optional: one run with a noise model
 
 ## Phase 4: Demo and write-up
