@@ -20,7 +20,7 @@ Each phase ends with something that runs and is tested. Tick a box only when it 
 - [x] Sweep qubits (2, 4, 6), depth (1, 2, 3 layers) and encoding (angle vs amplitude)
 - [x] 3 seeds per setting; log accuracy, training time, parameters
 - [x] Plots into `results/` (accuracy vs depth, accuracy vs qubits, time cost)
-- [ ] Optional: one run with a noise model
+- [x] Optional: one run with a noise model
 
 ## Phase 4: Demo and write-up (done except the Spaces deploy)
 - [x] Gradio app: draw or pick a digit, show both models' predictions side by side

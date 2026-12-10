@@ -15,4 +15,19 @@ Setup: digits 3 vs 6 (8x8, scikit-learn bundled), stratified 75/25 split (91 tes
 - The test set has 91 images, so one mistake is about 1.1 percentage points. Three seeds is a small sample; the standard deviations in `summary.md` are rough.
 - I used one training budget (60 epochs, lr 0.05) for every model and did not tune it. The hybrid loss was still falling at the end of some runs, so part of the gap may be under-training rather than a limit of the model.
 - Parameter matching is approximate (see the parameter counts in `summary.md`). With amplitude encoding the compression layer has 2^n outputs, so the model is dominated by classical parameters and the matched classical net has a bottleneck of 16 to 63.
-- Everything ran on a noiseless simulator. The optional noise-model run was not done.
+- The main sweep ran on a noiseless simulator; see the noise run below.
+
+## Noise run
+
+`experiments/noise_run.py`: angle encoding, 4 qubits, 2 layers, 60 epochs, 3 seeds, with a depolarizing channel of strength p on every qubit after each entangling layer (PennyLane `default.mixed`). Raw numbers in `noise.csv`, plot in `accuracy_vs_noise.png`.
+
+| p | mean hybrid test accuracy |
+|---|---|
+| 0.00 | 0.952 |
+| 0.01 | 0.963 |
+| 0.03 | 0.967 |
+| 0.10 | 0.923 |
+
+The matched classical net got 100% in all 12 runs.
+
+How to read it: the differences between noise levels (up to about 4 points) are no bigger than the spread across seeds (for example 0.87 to 0.96 at p = 0.10) and the 1.1 point step from one test image, so this run does not show that noise helps or hurts at small p. The only hint is a lower mean at p = 0.10, which 3 seeds cannot confirm. This is a simple textbook noise model, not a real device.

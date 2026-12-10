@@ -55,3 +55,42 @@ def test_bad_encoding_rejected():
     import pytest
     with pytest.raises(ValueError):
         HybridNet(64, 2, 1, encoding="nope")
+
+
+def test_noise_zero_path_matches_manual_layer_loop_without_noise():
+    # the per-layer loop used for noisy models must be the same circuit as the template when the channel is a no-op
+    import pennylane as qml
+    n, L = 4, 3
+    w = torch.randn(L, n, 3, dtype=torch.float64)
+    x = torch.rand(n, dtype=torch.float64)
+
+    def make(manual, dev_name):
+        dev = qml.device(dev_name, wires=n)
+
+        @qml.qnode(dev, interface="torch")
+        def c():
+            qml.AngleEmbedding(x, wires=range(n), rotation="Y")
+            if manual:
+                for l in range(L):
+                    qml.StronglyEntanglingLayers(w[l : l + 1], wires=range(n), ranges=[(l % (n - 1)) + 1])
+                    for q in range(n):
+                        qml.DepolarizingChannel(0.0, wires=q)
+            else:
+                qml.StronglyEntanglingLayers(w, wires=range(n))
+            return [qml.expval(qml.PauliZ(q)) for q in range(n)]
+
+        return torch.stack(c())
+
+    assert torch.allclose(make(True, "default.mixed"), make(False, "default.qubit"), atol=1e-8)
+
+
+def test_noisy_model_shapes_and_grads_and_noise_shrinks_expectations():
+    clean, noisy = HybridNet(64, 3, 2, noise=0.0), HybridNet(64, 3, 2, noise=0.3)
+    noisy.load_state_dict(clean.state_dict())
+    x = torch.randn(6, 64)
+    out = noisy(x)
+    assert out.shape == (6, 2)
+    out.sum().backward()
+    assert torch.count_nonzero(noisy.quantum.weights.grad) > 0
+    z_clean, z_noisy = clean.quantum(torch.tanh(clean.compress(x)) * 3.14159), noisy.quantum(torch.tanh(noisy.compress(x)) * 3.14159)
+    assert z_noisy.abs().mean() < z_clean.abs().mean()
